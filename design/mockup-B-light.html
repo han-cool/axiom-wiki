@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Multica — Option B (Light/Friendly)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#FBF8F3; --bg-1:#FFFFFF; --bg-2:#F1ECE3; --line:#E4DED3;
+    --fg-0:#1C1A17; --fg-1:#5A534A; --fg-2:#8A8278;
+    --accent:#FF5A1F; --accent-2:#2B6FD9;
+    --success:#15803D;
+    --r-md:10px; --r-lg:14px; --r-xl:20px;
+    --ease:cubic-bezier(.2,0,0,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg-0);color:var(--fg-0);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+  h1{font-size:clamp(2.5rem,5.2vw,3.75rem);font-weight:700;line-height:1.05}
+  h2{font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;line-height:1.15}
+  h3{font-size:1.125rem;font-weight:700}
+  .container{max-width:1160px;margin:0 auto;padding:0 24px}
+  .section{padding:96px 0}
+  .muted{color:var(--fg-1)}
+  .eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:6px 12px;border-radius:9999px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:var(--r-md);font-weight:600;font-size:.95rem;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease);border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-secondary{background:transparent;color:var(--fg-0);border-color:var(--line)}
+  .btn-secondary:hover{background:var(--bg-2)}
+  .btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg-0) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-0.02em}
+  .logo-dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#FFB199)}
+  .nav-links{display:flex;gap:28px;color:var(--fg-1);font-size:.95rem;font-weight:500}
+  .nav-links a:hover{color:var(--fg-0)}
+  @media (max-width:768px){.nav-links{display:none}}
+
+  /* Hero */
+  .hero{padding-top:80px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-10%;top:-20%;width:700px;height:700px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent) 0%,transparent 60%);pointer-events:none}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+  @media (max-width:900px){.hero-inner{grid-template-columns:1fr}}
+  .hero h1 em{color:var(--accent);font-style:normal;background:linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--accent) 25%,transparent) 62%);padding:0 4px}
+  .hero p.lead{color:var(--fg-1);font-size:1.15rem;max-width:52ch;margin:22px 0 28px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Hero illustration card */
+  .illus{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-xl);padding:24px;box-shadow:0 20px 60px rgba(28,26,23,0.08)}
+  .illus .title{display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:14px}
+  .illus .title .dot{width:8px;height:8px;background:var(--success);border-radius:9999px}
+  .illus .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .illus .row:last-child{border-bottom:none}
+  .illus .role{color:var(--fg-1)}
+  .illus .status{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--success)}
+
+  /* Why */
+  .why{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+  @media (max-width:768px){.why-grid{grid-template-columns:1fr}}
+  .pain,.gain{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+  .pain h3{color:var(--fg-1);margin-bottom:14px}
+  .gain h3{color:var(--accent);margin-bottom:14px}
+  .pain li,.gain li{list-style:none;padding:10px 0;color:var(--fg-1);display:flex;gap:10px}
+  .pain li::before{content:"✗";color:#B91C1C;font-weight:700}
+  .gain li{color:var(--fg-0)}
+  .gain li::before{content:"✓";color:var(--success);font-weight:700}
+  ul{padding:0;margin:0}
+
+  /* Org chart */
+  .org{text-align:center}
+  .org-svg{max-width:860px;margin:48px auto 0;display:block;width:100%;height:auto}
+  .node rect{fill:var(--bg-1);stroke:var(--line);stroke-width:1.5}
+  .node.owner rect,.node.master rect{stroke:var(--accent);stroke-width:2}
+  .node text{fill:var(--fg-0);font:700 14px "Plus Jakarta Sans",sans-serif;text-anchor:middle}
+  .node .sub{fill:var(--fg-1);font-weight:500;font-size:12px}
+  .edge{stroke:var(--line);stroke-width:1.5;fill:none}
+  .steps{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+  .steps span{padding:8px 14px;background:var(--bg-1);border:1px solid var(--line);border-radius:9999px;color:var(--fg-1);font-size:.85rem}
+  .steps span b{color:var(--accent);font-weight:700;margin-right:6px}
+
+  /* Features */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  @media (max-width:1024px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.features-grid{grid-template-columns:1fr}}
+  .feature{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .feature:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(28,26,23,0.08)}
+  .ficon{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);display:grid;place-items:center;font-size:22px;margin-bottom:18px;font-weight:700}
+  .feature p{color:var(--fg-1);margin:8px 0 0}
+
+  /* Agents */
+  .agents{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+  @media (max-width:900px){.agents-grid{grid-template-columns:repeat(2,1fr)}}
+  .agent{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;text-align:center}
+  .avatar{width:60px;height:60px;border-radius:9999px;margin:0 auto 12px;background:linear-gradient(135deg,var(--accent),#FFB199);display:grid;place-items:center;color:#fff;font-weight:800;font-family:"Plus Jakarta Sans"}
+  .agent .role{color:var(--fg-1);font-size:.85rem;margin:4px 0 10px}
+  .agent .quote{color:var(--fg-1);font-size:.875rem;font-style:italic}
+
+  /* Use cases */
+  .cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  @media (max-width:900px){.cases-grid{grid-template-columns:1fr}}
+  .case{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+  .case h3{margin-bottom:6px}
+  .case .time{color:var(--accent);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.1em}
+  .case a{color:var(--accent-2);font-weight:600;margin-top:14px;display:inline-block}
+
+  /* CLI */
+  .cli-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center}
+  @media (max-width:900px){.cli-wrap{grid-template-columns:1fr}}
+  .term{background:#101319;border-radius:var(--r-xl);padding:22px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.875rem;line-height:1.65;color:#E6EDF3;box-shadow:0 20px 50px rgba(28,26,23,0.15)}
+  .term .dots{display:flex;gap:6px;margin-bottom:12px}
+  .term .dots span{width:10px;height:10px;border-radius:9999px;background:#2B2F38}
+  .term .prompt{color:var(--accent)}
+  .term .ok{color:#34D399}
+  .term .dim{color:#9AA7B5}
+  .cli .copy{background:var(--bg-2);padding:8px 14px;border-radius:var(--r-md);font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:.9rem;display:inline-block;margin-top:18px;font-weight:600}
+
+  /* Testimonials */
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  @media (max-width:900px){.t-grid{grid-template-columns:1fr}}
+  .t{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:0 4px 12px rgba(28,26,23,0.04)}
+  .t .q{color:var(--fg-0);font-size:1.05rem;margin-bottom:16px;font-weight:500}
+  .t .by{color:var(--fg-1);font-size:.85rem}
+  .t .logo-placeholder{margin-top:14px;height:22px;width:90px;background:var(--bg-2);border-radius:6px}
+
+  /* CTA */
+  .cta{text-align:center;background:linear-gradient(180deg,var(--bg-0) 0%,color-mix(in srgb,var(--accent) 8%,var(--bg-0)) 100%);border-top:1px solid var(--line)}
+  .cta form{display:flex;gap:10px;max-width:520px;margin:24px auto 0;flex-wrap:wrap;justify-content:center}
+  .cta input{flex:1;min-width:220px;height:46px;background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-md);color:var(--fg-0);padding:0 16px;font-size:.95rem}
+  .cta input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px;border-color:var(--accent)}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--fg-1);font-size:.9rem;background:var(--bg-1)}
+  .foot-inner{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+  .foot-links a{margin-right:16px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#"><span class="logo-dot"></span>Multica</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a>Product</a><a>Agents</a><a>Docs</a><a>Pricing</a>
+    </nav>
+    <a class="btn btn-secondary" href="#">Sign in</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero section container">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Beta · 2026</span>
+      <h1 style="margin-top:20px">Your AI team,<br/><em>organized.</em></h1>
+      <p class="lead">One owner. One master. Many specialists. Multica turns one brief into a coordinated squad of agents that design, build, ship, and review — together.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#">Start free →</a>
+        <a class="btn btn-secondary" href="#">See how it works</a>
+      </div>
+    </div>
+    <div class="illus" role="img" aria-label="Live task card showing routed specialists">
+      <div class="title"><span class="dot"></span>SMA-42 · Landing page</div>
+      <div class="row"><span class="role">Jarvis</span><span class="status">planned ✓</span></div>
+      <div class="row"><span class="role">UI/UX Designer</span><span class="status">tokens ready ✓</span></div>
+      <div class="row"><span class="role">Frontend</span><span class="status">PR #128 ✓</span></div>
+      <div class="row"><span class="role">QA</span><span class="status">tests pass ✓</span></div>
+      <div class="row"><span class="role">Owner review</span><span class="status">awaiting…</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why section">
+  <div class="container">
+    <h2 style="text-align:center">Tired of the AI chaos?</h2>
+    <p class="muted" style="text-align:center;margin-top:10px">Generic agents + copy-paste prompts ≠ a team.</p>
+    <div class="why-grid">
+      <div class="pain">
+        <h3>Without Multica</h3>
+        <ul>
+          <li>One generic agent doing everything</li>
+          <li>Copy-paste prompts all day</li>
+          <li>No accountability, no review</li>
+          <li>Tools scattered across tabs</li>
+        </ul>
+      </div>
+      <div class="gain">
+        <h3>With Multica</h3>
+        <ul>
+          <li>A real org chart of agents</li>
+          <li>Routed, tracked work</li>
+          <li>Gates + review loops built in</li>
+          <li>One CLI, one board</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="section org">
+  <div class="container">
+    <h2>How it works</h2>
+    <p class="muted" style="margin-top:10px">Brief → plan → route → build → review.</p>
+    <svg class="org-svg" viewBox="0 0 860 360" role="img" aria-label="Org chart: Owner to Master to Jarvis to specialists">
+      <g class="node owner"><rect x="360" y="10" width="140" height="52" rx="10"/><text x="430" y="35">OWNER</text><text x="430" y="52" class="sub">you</text></g>
+      <path class="edge" d="M430,62 L430,92"/>
+      <g class="node master"><rect x="360" y="92" width="140" height="52" rx="10"/><text x="430" y="117">MASTER</text><text x="430" y="134" class="sub">plans + gates</text></g>
+      <path class="edge" d="M430,144 L430,174"/>
+      <g class="node"><rect x="360" y="174" width="140" height="52" rx="10"/><text x="430" y="199">JARVIS</text><text x="430" y="216" class="sub">router</text></g>
+      <path class="edge" d="M430,226 L430,250 L120,250 L120,280"/>
+      <path class="edge" d="M430,250 L280,250 L280,280"/>
+      <path class="edge" d="M430,250 L430,280"/>
+      <path class="edge" d="M430,250 L580,250 L580,280"/>
+      <path class="edge" d="M430,250 L740,250 L740,280"/>
+      <g class="node"><rect x="60" y="280" width="120" height="48" rx="10"/><text x="120" y="308">UI/UX</text></g>
+      <g class="node"><rect x="220" y="280" width="120" height="48" rx="10"/><text x="280" y="308">Frontend</text></g>
+      <g class="node"><rect x="370" y="280" width="120" height="48" rx="10"/><text x="430" y="308">Backend</text></g>
+      <g class="node"><rect x="520" y="280" width="120" height="48" rx="10"/><text x="580" y="308">QA</text></g>
+      <g class="node"><rect x="680" y="280" width="120" height="48" rx="10"/><text x="740" y="308">DevOps</text></g>
+    </svg>
+    <div class="steps">
+      <span><b>1</b>Brief</span><span><b>2</b>Plan</span><span><b>3</b>Route</span><span><b>4</b>Build</span><span><b>5</b>Review</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="container">
+    <h2 style="text-align:center">Built for real work</h2>
+    <div class="features-grid">
+      <div class="feature"><div class="ficon">⌘</div><h3>CLI-first</h3><p>Do everything from one command. Scriptable, composable, fast.</p></div>
+      <div class="feature"><div class="ficon">⇅</div><h3>Org-chart routing</h3><p>Work flows to the right specialist automatically.</p></div>
+      <div class="feature"><div class="ficon">✓</div><h3>Gates & reviews</h3><p>Design gates, QA gates, code review — built in, not bolted on.</p></div>
+      <div class="feature"><div class="ficon">◉</div><h3>Auditable runs</h3><p>Every action is a timestamped run you can replay.</p></div>
+      <div class="feature"><div class="ficon">⎔</div><h3>Repo-aware</h3><p>Agents clone, branch, and PR against your actual repos.</p></div>
+      <div class="feature"><div class="ficon">⊕</div><h3>Pluggable agents</h3><p>Hire specialists. Swap adapters. Bring your own prompts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section class="agents section">
+  <div class="container">
+    <h2 style="text-align:center">Meet the specialists</h2>
+    <div class="agents-grid">
+      <div class="agent"><div class="avatar">J</div><h3>Jarvis</h3><div class="role">Router</div><div class="quote">"Plans and routes."</div></div>
+      <div class="agent"><div class="avatar">U</div><h3>UI/UX</h3><div class="role">Designer</div><div class="quote">"Wires and tokens."</div></div>
+      <div class="agent"><div class="avatar">F</div><h3>Frontend</h3><div class="role">Engineer</div><div class="quote">"Ships pixels."</div></div>
+      <div class="agent"><div class="avatar">B</div><h3>Backend</h3><div class="role">Engineer</div><div class="quote">"APIs and data."</div></div>
+      <div class="agent"><div class="avatar">Q</div><h3>QA</h3><div class="role">Engineer</div><div class="quote">"Breaks it first."</div></div>
+      <div class="agent"><div class="avatar">D</div><h3>DevOps</h3><div class="role">Engineer</div><div class="quote">"Ships to prod."</div></div>
+      <div class="agent"><div class="avatar">S</div><h3>Security</h3><div class="role">Reviewer</div><div class="quote">"Blocks bad code."</div></div>
+      <div class="agent"><div class="avatar">+</div><h3>More</h3><div class="role">Custom</div><div class="quote">"Hire your own."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="section">
+  <div class="container">
+    <h2 style="text-align:center">What can you ship?</h2>
+    <div class="cases-grid">
+      <div class="case"><span class="time">Hours</span><h3>Landing pages</h3><p class="muted">Brief → live site, with design + build + QA.</p><a>Read more →</a></div>
+      <div class="case"><span class="time">Days</span><h3>Internal tools</h3><p class="muted">Idea → MVP. Full stack, reviewed.</p><a>Read more →</a></div>
+      <div class="case"><span class="time">Minutes</span><h3>Bug triage</h3><p class="muted">Issue → PR → review → merge.</p><a>Read more →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLI -->
+<section class="section" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container cli-wrap cli">
+    <div>
+      <h2>One CLI. Whole team.</h2>
+      <p class="muted" style="margin-top:14px">Drive the squad from your terminal. No dashboards required.</p>
+      <code class="copy">brew install multica</code>
+    </div>
+    <div class="term">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div><span class="prompt">$</span> multica issue create --title "Add dark mode" --assignee Jarvis</div>
+      <div><span class="ok">✔</span> SMA-42 created · routed to <b>Jarvis</b></div>
+      <div class="dim">→ Jarvis: planning…</div>
+      <div class="dim">→ UI/UX Designer: token spec ready</div>
+      <div class="dim">→ Frontend: PR #128 opened</div>
+      <div class="dim">→ QA: passed · awaiting review</div>
+      <div><span class="ok">✔</span> done in 14m</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <h2 style="text-align:center">Trusted by builders</h2>
+    <div class="t-grid">
+      <div class="t"><div class="q">"…"</div><div class="by">— Name, Role</div><div class="logo-placeholder"></div></div>
+      <div class="t"><div class="q">"…"</div><div class="by">— Name, Role</div><div class="logo-placeholder"></div></div>
+      <div class="t"><div class="q">"…"</div><div class="by">— Name, Role</div><div class="logo-placeholder"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta section">
+  <div class="container">
+    <h2>Ready to build with a team?</h2>
+    <p class="muted" style="margin-top:10px">Join the waitlist. Early access rolling out now.</p>
+    <form onsubmit="event.preventDefault()">
+      <label class="sr-only" for="email">Email</label>
+      <input id="email" type="email" placeholder="you@domain.com" required/>
+      <button class="btn btn-primary" type="submit">Join waitlist</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container foot-inner">
+    <div class="logo"><span class="logo-dot"></span>Multica</div>
+    <div class="foot-links"><a>Product</a><a>Docs</a><a>Agents</a><a>Pricing</a><a>Blog</a><a>GitHub</a></div>
+    <div>© 2026 · Privacy · Terms</div>
+  </div>
+</footer>
+
+</body>
+</html>

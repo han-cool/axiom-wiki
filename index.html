@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multica landing — mockup preview</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --fg: #e6edf3;
+    --muted: #8b98a5;
+    --card: #121821;
+    --border: #1e2733;
+    --accent: #7df9ff;
+    --accent-2: #b794f6;
+    --coral: #ff5a1f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 24px 96px; }
+  header { margin-bottom: 32px; }
+  .tag { display: inline-block; font: 600 12px/1 ui-monospace, "JetBrains Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); background: #1a1430; border: 1px solid #2d1f4a; padding: 6px 10px; border-radius: 999px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); margin: 16px 0 8px; letter-spacing: -.01em; }
+  .lede { color: var(--muted); max-width: 70ch; }
+  .lede code { background: #1b2230; padding: 2px 6px; border-radius: 4px; color: var(--fg); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .card h2 { margin: 0; font-size: 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 10px; font: 600 14px/1 inherit; border: 1px solid var(--border); background: #0f141c; color: var(--fg); }
+  .btn.primary { background: var(--accent); color: #001417; border-color: transparent; }
+  .btn.coral { background: var(--coral); color: #fff; border-color: transparent; }
+  .btn:hover { filter: brightness(1.08); text-decoration: none; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 4px; }
+  .swA { background: linear-gradient(135deg, #0b0f14 0 50%, #7df9ff 50% 100%); }
+  .swB { background: linear-gradient(135deg, #fbf8f3 0 50%, #ff5a1f 50% 100%); }
+  section.docs { margin-top: 40px; }
+  section.docs h2 { font-size: 18px; margin: 0 0 12px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+  .doc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .doc-list { grid-template-columns: 1fr; } }
+  .doc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .doc h3 { margin: 0 0 4px; font-size: 15px; }
+  .doc p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 48px; border-top: 1px solid var(--border); padding-top: 16px; }
+  code.mono { font: 13px/1.4 ui-monospace, "JetBrains Mono", Menlo, monospace; background: #1b2230; padding: 2px 6px; border-radius: 4px; }
+  .meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">SMA-24 · preview</span>
+    <h1>Multica landing — hi-fi mockup preview</h1>
+    <p class="lede">Two brand directions for the Multica landing page. Mockups are self-contained, responsive HTML (resize the window to preview mobile / tablet / desktop at <code>sm 640 · md 768 · lg 1024 · xl 1280</code>). Designer recommends <strong>Option A (dark / technical)</strong>; owner approval gates the implementation sub-issue.</p>
+    <div class="meta">
+      <span>Artifacts from <strong>SMA-25</strong> · Designer: UI/UX Designer</span>
+      <span>Last updated: 2026-04-20</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <article class="card">
+      <h2><span class="swatch swA"></span>Option A — Dark / Technical</h2>
+      <p>Terminal, precise, builder-focused. Slate <code class="mono">#0B0F14</code>, electric cyan accent, JetBrains Mono for CLI. Hero terminal card is the centerpiece.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="design/mockup-A-dark.html">Open mockup A →</a>
+        <a class="btn" href="design/mockup-A-dark.html" target="_blank" rel="noopener">new tab</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2><span class="swatch swB"></span>Option B — Light / Friendly</h2>
+      <p>Warm, approachable, team-first. Cream <code class="mono">#FBF8F3</code>, coral accent, Plus Jakarta Sans. Hero shows a live task card instead of a raw terminal.</p>
+      <div class="btn-row">
+        <a class="btn coral" href="design/mockup-B-light.html">Open mockup B →</a>
+        <a class="btn" href="design/mockup-B-light.html" target="_blank" rel="noopener">new tab</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="docs">
+    <h2>Supporting design docs</h2>
+    <div class="doc-list">
+      <a class="doc" href="docs.html?f=wireframes">
+        <h3>Wireframes →</h3>
+        <p>Low-fi layout, all 9 sections, desktop + mobile notes.</p>
+      </a>
+      <a class="doc" href="docs.html?f=tokens">
+        <h3>Design tokens →</h3>
+        <p>Palette, type scale, spacing, radius, shadow, motion, a11y checklist.</p>
+      </a>
+      <a class="doc" href="design/wireframes.md">
+        <h3>wireframes.md (raw)</h3>
+        <p>Source markdown.</p>
+      </a>
+      <a class="doc" href="design/tokens.md">
+        <h3>tokens.md (raw)</h3>
+        <p>Source markdown.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Hosted via GitHub Pages on <a href="https://github.com/han-cool/axiom-wiki">han-cool/axiom-wiki</a> · branch <code class="mono">gh-pages</code> · preview-only, not indexed.
+  </footer>
+</div>
+</body>
+</html>
